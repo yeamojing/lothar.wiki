@@ -1,5 +1,5 @@
 # 洛萨的守护
-> *关于本页面内容，有任何疑问，欢迎来咚 jingzhuo*
+> *关于本页面内容，有任何疑问，欢迎微信Farmer-J*
 
 ## Lothar是什么？
 
@@ -8,9 +8,9 @@
 ## 解决什么问题？
 
  **举个例子：**
-> 中心系统收到ump接口调用报警，调用量超过阈值好几倍，已经影响服务质量，需要快速定位突发流量来源，并对其进行限制。如果你已经把调用者信息放到了方法入参内，恭喜你，可以用Lothar来解决这个问题。
+> 中心系统收到接口调用报警，调用量超过阈值好几倍，已经影响服务质量，需要快速定位突发流量来源，并对其进行限制。如果你已经把调用者信息放到了方法入参内，恭喜你，可以用Lothar来解决这个问题。
 
-> 通过使用Lothar，我们知道了是JOS过来的流量。麻烦又来了，这个流量可能是个别商家产生的，如果我限制了JOS过来的请求，就意味着会有一部分商家被误伤。“简单啊，识别出是哪些商家不就结了”。没错，Lothar可以帮你识别出哪些应用下的哪些商家的调用量比较多，并对其访问速度进行控制。当然，前提是商家ID要在方法入参内。
+> 通过使用Lothar，我们知道了是哪些系统过来的流量。麻烦又来了，这个流量可能是个别商家产生的，如果我限制了一个系统过来的请求，就意味着会有一部分商家被误伤。“简单啊，识别出是哪些商家不就结了”。没错，Lothar可以帮你识别出哪些应用下的哪些商家的调用量比较多，并对其访问速度进行控制。当然，前提是商家ID要在方法入参内。
 
 
 ## 有哪些功能，怎么用？
@@ -20,11 +20,7 @@
 
 #### Step 1，引包
 ```
-<dependency>
-    <groupId>com.jd.pop.lothar</groupId>
-    <artifactId>lothar-core</artifactId>
-    <version>1.1-SNAPSHOT</version>
-</dependency>
+把工程下载下载，编译打包后，引入 lothar-core
 ```
 
 #### Step 2，声明监控点
@@ -43,12 +39,12 @@
 | - - - venderId 98754
 ```
 **这里用到了两个注解：**<br/>
-1) **com.jd.pop.lothar.watcher.annotation.MonitorMethod** 声明在方法上<br/>
+1) **com.yeamo.lothar.watcher.annotation.MonitorMethod** 声明在方法上<br/>
 
 *  **alias**  [可选] 方法别名，用“_”下划线拼在方法全路径后面，重载方法可以用此属性来区分
 *  **MonitorArgs**  [可选] 作为该方法的一个入参描述，包含在MonitorMethod内
 
-2) **com.jd.pop.lothar.watcher.annotation.MonitorArgs**<br/>
+2) **com.yeamo.lothar.watcher.annotation.MonitorArgs**<br/>
 
 *  **index**  [必须] 指定是第几个入参，从1开始
 *  **level**  [可选] 指定参数展示的层级，可以多个参数同一级，**默认1**。举例说明：三级节点指定1个入参，二级指定3个入参，一级指定5个入参，Lothar会把所有的三级分别挂到所有的二级下面，把所有的二级挂到所有的一级下面，**级别必须连续，不连续的级别在计算的时候会被丢弃**。还不明白？那就动手试一试吧。
@@ -58,9 +54,9 @@
 
 #### Step 3，监控注入
 ```
-<bean id="monitorHandler" class="com.jd.pop.lothar.watcher.MonitorHandler" lazy-init="false"/>
+<bean id="monitorHandler" class="org.yeamo.lothar.watcher.MonitorHandler" lazy-init="false"/>
     <property name="limitMsg" value="你的请求被限制!"/>
-    <property name="packageMapping" value="com.jd.pop.lothar:lo,com.jd.pop.medivh:md"/>
+    <property name="packageMapping" value="org.yeamo.lothar:lo,org.yeamo.medivh:md"/>
 </bean>
 ```
 
@@ -73,7 +69,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 ```
     <servlet>
         <servlet-name>lotharServlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.MonitViewSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.MonitViewSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>lotharServlet</servlet-name>
@@ -82,7 +78,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>monitAllSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.MonitAllSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.MonitAllSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>monitAllSetvlet</servlet-name>
@@ -91,7 +87,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>policyAddSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.PolicyAddSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.PolicyAddSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>policyAddSetvlet</servlet-name>
@@ -100,7 +96,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>policyGetSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.PolicyGetSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.PolicyGetSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>policyGetSetvlet</servlet-name>
@@ -109,7 +105,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>stopAllSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.StopAllSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.StopAllSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>stopAllSetvlet</servlet-name>
@@ -118,7 +114,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>stopOneSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.StopOneSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.StopOneSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>stopOneSetvlet</servlet-name>
@@ -127,7 +123,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 
     <servlet>
         <servlet-name>zookeeperSetvlet</servlet-name>
-        <servlet-class>com.jd.pop.lothar.view.ZookeeperSetvlet</servlet-class>
+        <servlet-class>org.yeamo.lothar.view.ZookeeperSetvlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>zookeeperSetvlet</servlet-name>
@@ -136,7 +132,6 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 ```
 
 启动后，地址栏访问/lothar，如果看到下页面，恭喜你，已经成功给你系统安置了一元护国大将。<br/>
-![TimLine图片20171030193906](/uploads/973f0e566804ef25e0c1741118182fdd/TimLine图片20171030193906.jpg)
 
 ### **再看看控制台**
 上图其实就是**控制台页面**，只有一个页面，包含了你需要的大部分信息
@@ -170,9 +165,8 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 ### 最后看下限流
 
 #### 限流策略
-![TimLine图片20171031114558](/uploads/55ef775ae350f6fd826ad254af01a083/TimLine图片20171031114558.png)
 *  这里有一个概念，叫限流策略，中间那个表格中的一条数据，就是一个策略。
-*  一个方法下可以有多个策略，满足其中任意一条并达到阈值，就会触发限流异常，并抛出**com.jd.pop.lothar.exception.LimitException**，**被拒绝的请求不会体现在请求计数中**。
+*  一个方法下可以有多个策略，满足其中任意一条并达到阈值，就会触发限流异常，并抛出**org.yeamo.lothar.exception.LimitException**，**被拒绝的请求不会体现在请求计数中**。
 *  首页会展示出所有的方法的限流策略，只能查看，想要修改，请点击进入方法调用详情的页面。
 *  修改后的策略保存后才会生效， **删除的也需要保存**。
 *  一个策略包含多个限流条件，限流条件之间可以是and （默认），也可以是or的关系，扁平结构，这点是和监控不一样的地方。
@@ -182,7 +176,7 @@ Lothar 展示页面是配合Servlet来完成的，如果你用的是Servlet3.0�
 ### 分布式或集群环境下的配置同步
 Lothar监控到的数据是单机的，如果有多台机器的话，建议加上如下配置，可实现“一键启停”、“保存”限流配置相关操作的同步。
 ***
-    <bean id="commander" class="com.jd.pop.lothar.limiter.Commander" lazy-init="false">
+    <bean id="commander" class="org.yeamo.lothar.limiter.Commander" lazy-init="false">
         <constructor-arg index="0" value="zk服务器地址"/>
         <constructor-arg index="1" value="/已经存在的zk目录，不存在会报错"/>
         <constructor-arg index="2" value="/跟业务相关的子目录，是包含在上面那个目录内的相对路径，如果没有，会自动创建"/>
